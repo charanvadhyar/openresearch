@@ -127,6 +127,7 @@ advanced:
   #   o1                              — deep reasoning
   #
   # MiniMax (https://platform.minimax.io):
+  #   MiniMax-M4                      — 1M context
   #   MiniMax-M2.5                    — peak performance, 204K context
   #   MiniMax-M2.5-highspeed          — same performance, faster
   #
