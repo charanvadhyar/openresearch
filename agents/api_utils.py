@@ -51,6 +51,7 @@ _CONTEXT_LIMITS: dict[str, int] = {
     "claude-sonnet":160_000,
     "claude-haiku":  80_000,
     # MiniMax
+    "minimax-m4":   800_000,   # 1M context, use 80%
     "minimax-m2.5": 163_000,   # 204K context, use ~80%
     # Default fallback
     "_default":      24_000,
@@ -179,8 +180,7 @@ def list_provider_models(provider: str, api_key: str) -> list[str]:
         return ids
 
     elif provider == "minimax":
-        # MiniMax supports two chat models with 204K context window
-        return ["MiniMax-M2.5", "MiniMax-M2.5-highspeed"]
+        return ["MiniMax-M2.5", "MiniMax-M2.5-highspeed", "MiniMax-M4"]
 
     else:
         raise ValueError(f"Unknown provider '{provider}'. Use 'anthropic', 'openai', or 'minimax'.")

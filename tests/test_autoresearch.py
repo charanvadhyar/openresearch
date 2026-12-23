@@ -393,11 +393,12 @@ class TestKnowledgeBase:
 class TestMiniMaxProvider:
     """Tests for MiniMax provider integration (no API calls)."""
 
-    def test_list_provider_models_returns_both(self):
+    def test_list_provider_models(self):
         models = list_provider_models("minimax", "dummy-key")
-        assert "MiniMax-M2.5" in models
-        assert "MiniMax-M2.5-highspeed" in models
-        assert len(models) == 2
+        assert models == ["MiniMax-M2.5", "MiniMax-M2.5-highspeed", "MiniMax-M4"]
+
+    def test_context_limit_minimax_m4(self):
+        assert _context_limit_for("MiniMax-M4") == 800_000
 
     def test_context_limit_minimax(self):
         limit = _context_limit_for("MiniMax-M2.5")
